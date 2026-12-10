@@ -57,6 +57,9 @@ video{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;backg
 .size input{width:120px;accent-color:var(--accent)}
 .size button{font:500 11px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:5px 9px;border:1px solid var(--line);border-radius:999px}
 .size button:hover,.size button[aria-pressed="true"]{color:var(--accent);border-color:rgba(216,182,118,.45)}
+.app.theater{grid-template-columns:minmax(0,1fr) 0}
+.app.theater .side{display:none}
+.app.theater .stage{padding:10px 16px 12px}
 .files{border-bottom:1px solid var(--line);padding:14px 24px 12px}
 .files summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;justify-content:space-between;font:600 13px var(--body);letter-spacing:.02em}
 .files summary::-webkit-details-marker{display:none}
@@ -187,7 +190,7 @@ textarea::placeholder{color:var(--muted)}
       <div class="size" role="group" aria-label="Video size">
         <label for="vsize">Size</label>
         <input type="range" id="vsize" min="30" max="100" step="5" value="100" aria-label="Video size, percent">
-        <button type="button" data-vs="50">S</button><button type="button" data-vs="75">M</button><button type="button" data-vs="100">Fit</button>
+        <button type="button" data-vs="50">S</button><button type="button" data-vs="75">M</button><button type="button" data-vs="100">Fit</button><button type="button" id="theater" aria-pressed="false" title="Hide the notes panel for a bigger picture (T)">Large</button><button type="button" id="fs" title="Full screen (F)">Full screen</button>
       </div>
       <span class="pill" id="pill" data-s="open">In review</span>
     </div>
@@ -508,6 +511,19 @@ textarea::placeholder{color:var(--muted)}
     document.querySelectorAll(".size button").forEach(function(b){ b.setAttribute("aria-pressed", String(+b.getAttribute("data-vs") === v)); });
     if(keep !== false){ try{ localStorage.setItem("reel-review:size", String(v)); }catch(e){} }
   }
+  var appEl = document.querySelector(".app");
+  function setTheater(on){ appEl.classList.toggle("theater", on); $("theater").setAttribute("aria-pressed", String(on));
+    try{ localStorage.setItem("reel-review:theater", on ? "1" : ""); }catch(e){} }
+  $("theater").addEventListener("click", function(){ setTheater(!appEl.classList.contains("theater")); });
+  function goFull(){ var el = screenEl; if(document.fullscreenElement) document.exitFullscreen().catch(function(){});
+    else (el.requestFullscreen ? el.requestFullscreen() : Promise.reject()).catch(function(){ (vid.webkitEnterFullscreen||function(){}).call(vid); }); }
+  $("fs").addEventListener("click", goFull);
+  document.addEventListener("keydown", function(ev){
+    if(/^(INPUT|TEXTAREA)$/.test((ev.target||{}).tagName||"")) return;
+    if(ev.key === "t" || ev.key === "T") setTheater(!appEl.classList.contains("theater"));
+    if(ev.key === "f" || ev.key === "F") goFull();
+  });
+  try{ setTheater(localStorage.getItem("reel-review:theater") === "1"); }catch(e){}
   vsize.addEventListener("input", function(){ setSize(vsize.value); });
   document.querySelectorAll(".size button").forEach(function(b){ b.addEventListener("click", function(){ setSize(b.getAttribute("data-vs")); }); });
   try{ setSize(localStorage.getItem("reel-review:size") || 100, false); }catch(e){ setSize(100, false); }
