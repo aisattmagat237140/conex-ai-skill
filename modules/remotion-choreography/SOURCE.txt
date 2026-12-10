@@ -1,0 +1,1 @@
+Source: https://github.com/haidrrrry/claude-remotion-skill (commit 1dcbe5e, fetched 2026-12-08). Third-party, MIT. Changes from upstream: demo media, zips, duplicate copies and upstream installers removed; CONEX note added at the top of README.md; paths in nested asset READMEs pointed at this folder. See ../README.md.

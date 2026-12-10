@@ -1,0 +1,16 @@
+.installed
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.claude-plugin/
+# Figma's official skills: used locally, not redistributed (Figma Developer Terms).
+# Other PCs get them from Figma's own plugin.
+modules/figma-use/
+modules/figma-use-motion/
+modules/figma-implement-motion/
+# Client-specific notes and the private-word list stay on the main PC only.
+*.local.md
+.private-words
+.push-blocked.txt
