@@ -50,7 +50,8 @@ h1{font:600 24px/1.1 var(--display);letter-spacing:-.025em;margin:0;text-wrap:ba
 .screen{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative}
 video{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;background:#000;border-radius:10px;display:block;box-shadow:0 0 0 1px var(--line),0 28px 70px -18px rgba(0,0,0,.85)}
 .screen{--vs:1}
-.screen video{max-width:calc(100% * var(--vs));max-height:calc(100% * var(--vs))}
+.screen{overflow:auto;align-items:safe center;justify-content:safe center}
+.screen video{position:static;flex:none;height:calc(100% * var(--vs));width:auto;max-width:none;max-height:none;aspect-ratio:9/16}
 .tools{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .size{display:flex;align-items:center;gap:8px;font:500 11px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .size input{width:120px;accent-color:var(--accent)}
@@ -188,8 +189,8 @@ textarea::placeholder{color:var(--muted)}
     <div class="tools">
       <div class="size" role="group" aria-label="Video size">
         <label for="vsize">Size</label>
-        <input type="range" id="vsize" min="30" max="100" step="5" value="100" aria-label="Video size, percent">
-        <button type="button" data-vs="50">S</button><button type="button" data-vs="75">M</button><button type="button" data-vs="100">Fit</button><button type="button" id="theater" aria-pressed="false" title="Hide the notes panel for a bigger picture (T)">Large</button><button type="button" id="fs" title="Full screen (F)">Full screen</button>
+        <input type="range" id="vsize" min="30" max="200" step="5" value="100" aria-label="Video size, percent">
+        <button type="button" data-vs="50">S</button><button type="button" data-vs="75">M</button><button type="button" data-vs="100">Fit</button><button type="button" data-vs="150">L</button><button type="button" data-vs="200">XL</button><button type="button" id="theater" aria-pressed="false" title="Hide the notes panel for a bigger picture (T)">Large</button><button type="button" id="fs" title="Full screen (F)">Full screen</button>
       </div>
       <span class="pill" id="pill" data-s="open">In review</span>
     </div>
@@ -505,7 +506,7 @@ textarea::placeholder{color:var(--muted)}
   /* ---------- video size ---------- */
   var screenEl = document.querySelector(".screen"), vsize = $("vsize");
   function setSize(v, keep){
-    v = Math.max(30, Math.min(100, Math.round(+v || 100)));
+    v = Math.max(30, Math.min(200, Math.round(+v || 100)));
     screenEl.style.setProperty("--vs", String(v / 100)); vsize.value = String(v);
     document.querySelectorAll(".size button").forEach(function(b){ b.setAttribute("aria-pressed", String(+b.getAttribute("data-vs") === v)); });
     if(keep !== false){ try{ localStorage.setItem("reel-review:size", String(v)); }catch(e){} }
