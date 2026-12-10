@@ -11,7 +11,8 @@ $env:GIT_TERMINAL_PROMPT = "0"          # never stop to ask for a password in th
 function G { & git -C $Skill @args }
 
 if ($Push) {
-  if (-not (G status --porcelain)) { exit 0 }
+  $note = Join-Path $Skill ".push-blocked.txt"
+  if (-not (G status --porcelain)) { if (Test-Path $note) { Remove-Item $note -Force }; exit 0 }
   G add -A | Out-Null
   # Guard: this repo is public. If a tracked file contains a word from .private-words
   # (client names and the like), do not commit or push; leave a note instead.
