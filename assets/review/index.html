@@ -51,7 +51,7 @@ h1{font:600 24px/1.1 var(--display);letter-spacing:-.025em;margin:0;text-wrap:ba
 video{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;background:#000;border-radius:10px;display:block;box-shadow:0 0 0 1px var(--line),0 28px 70px -18px rgba(0,0,0,.85)}
 .screen{--vs:1}
 .screen{overflow:auto;align-items:safe center;justify-content:safe center}
-.screen video{position:static;flex:none;height:calc(100% * var(--vs));width:auto;max-width:none;max-height:none;aspect-ratio:9/16}
+.screen video{position:static;flex:none;max-width:none;max-height:none}
 .tools{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .size{display:flex;align-items:center;gap:8px;font:500 11px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .size input{width:120px;accent-color:var(--accent)}
@@ -157,7 +157,9 @@ textarea::placeholder{color:var(--muted)}
   .track{height:40px}
   .play{width:38px;height:38px}
   .stage .hint{display:none}
-  .side{border-left:0;border-top:1px solid var(--line);max-height:44dvh}
+  .app{height:auto;min-height:100dvh;grid-template-rows:auto auto auto}
+  .screen{height:62dvh;flex:none}
+  .side{border-left:0;border-top:1px solid var(--line);max-height:none}
   .side-head{padding:12px 16px 6px}
   .list{padding:0 16px 6px;min-height:44px}
   .note{padding:8px 0}
@@ -504,10 +506,21 @@ textarea::placeholder{color:var(--muted)}
   });
 
   /* ---------- video size ---------- */
-  var screenEl = document.querySelector(".screen"), vsize = $("vsize");
+  var screenEl = document.querySelector(".screen"), vsize = $("vsize"), curSize = 100;
+  // Fit = the largest size that shows the whole video in the space available; recomputed whenever the window or panels change.
+  function fitVideo(){
+    var w = screenEl.clientWidth, h = screenEl.clientHeight; if(!w || !h) return;
+    var ar = (vid.videoWidth && vid.videoHeight) ? vid.videoWidth / vid.videoHeight : 9 / 16;
+    var fw = Math.min(w, h * ar), k = curSize / 100;
+    vid.style.width = Math.round(fw * k) + "px"; vid.style.height = Math.round(fw * k / ar) + "px";
+  }
+  if(window.ResizeObserver) new ResizeObserver(fitVideo).observe(screenEl);
+  window.addEventListener("resize", fitVideo);
+  vid.addEventListener("loadedmetadata", fitVideo);
+  document.addEventListener("fullscreenchange", function(){ setTimeout(fitVideo, 50); });
   function setSize(v, keep){
     v = Math.max(30, Math.min(200, Math.round(+v || 100)));
-    screenEl.style.setProperty("--vs", String(v / 100)); vsize.value = String(v);
+    screenEl.style.setProperty("--vs", String(v / 100)); vsize.value = String(v); curSize = v; fitVideo();
     document.querySelectorAll(".size button").forEach(function(b){ b.setAttribute("aria-pressed", String(+b.getAttribute("data-vs") === v)); });
     if(keep !== false){ try{ localStorage.setItem("reel-review:size", String(v)); }catch(e){} }
   }
