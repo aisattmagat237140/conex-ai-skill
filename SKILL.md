@@ -67,6 +67,12 @@ with Homebrew: tools, Chrome, the project clone, packages, whisper and its model
    with none. Read the notes from the artifact, log them in `STATE.md`, fix, re-publish the next
    version to the same link. Final delivery only after "Approve, no revisions".
 
+11. **Preview in the side panel, with the path.** Every time a video is rendered (preview, revision
+   or final), send the 1080p file with `SendUserFile` (`display: "render"`, `status: "normal"`) so it
+   plays in the side panel, where the user can scrub and adjust the view. The caption gives the version
+   and what changed. Then write the full absolute path in the reply as a clickable link. The user prefers
+   this. Do it alongside the review page (rule 10), never instead of the real file.
+
 ## Load on demand
 
 | When | Read |
