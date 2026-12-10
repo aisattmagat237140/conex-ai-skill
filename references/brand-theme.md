@@ -84,6 +84,21 @@ For smoothness (springs, motion blur, fitted type, drawn strokes) follow
 Otherwise use the closest Google match, and tell the user it's a stand-in. Use at most three
 type voices (body, punch, accent) plus the wordmark.
 
+**Elegant / fashion serif look.** When a brand or reference wants high-end display serifs (the
+"glitten / ralika / magesta / emotte / heqra" style on font showcase posts), use these free Google
+Fonts. They are cleared for commercial use; the look-alike originals are free for personal use only,
+so never download those into this skill or use them on client work without a bought licence.
+
+| Look | Google Font (`@remotion/google-fonts/...`) | Move that suits it |
+|---|---|---|
+| Heavy, curvy display serif | `Gloock`, `DMSerifDisplay` | letters rise from a mask; spring scale + blur in |
+| High-contrast fashion serif | `BodoniModa` (800), `PlayfairDisplay` (italic 500) | tracking closes in + thin rule; clip-path wipe |
+| Thin, elegant serif | `CormorantGaramond` (300/500), `Fraunces` (300) | words fade up in sequence; slow zoom-out |
+
+Working examples of all six moves: `src/serif-type/SerifTypeTest.tsx` in the project (composition
+`SerifTypeTest`). Pair with a plain sans label in wide tracking for the "font showcase" look; keep
+colours from the brand's `theme.ts`.
+
 ### Step 4 - write the theme file
 
 Copy [assets/theme.template.ts](../assets/theme.template.ts) to `src/<project>/theme.ts` and fill
