@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reel Review</title>
-<script type="application/json" id="claude-artifacts-manifest">{"permissions": ["full-access"]}</script>
 <meta name="claude:search" content="A video review page for a rendered reel. Play the video, drag on the timeline to pick a time range, and leave revision notes tied to that range. When finished, send the notes or approve the cut with no revisions. Dark screening-room layout similar to a frame-by-frame review tool.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -564,20 +563,7 @@ textarea::placeholder{color:var(--muted)}
     });
     var hint = $("fhint"); hint.textContent = "";
     if(canOpen) return;
-    var st = desk && desk.install ? desk.install : null;
-    hint.appendChild(document.createTextNode("Copy a path and paste it into File Explorer's address bar. "));
-    if(st){
-      st.state().then(function(s){
-        var open = s === "installed" && st.open;
-        if(!open && s !== "available") return;
-        hint.appendChild(fbtn(open ? "Open the desktop app" : "Install as app", function(){
-          st[open ? "open" : "request"]().then(function(){ renderFiles(); }, function(){}); }));
-        hint.appendChild(document.createTextNode(open ? " to open folders in one click." : " to open folders in one click."));
-      }).catch(function(){});
-    }
-  }
-  if(window.claude && window.claude.use){
-    window.claude.use("desktop").then(function(d){ desk = d; renderFiles(); }).catch(function(){});
+    hint.textContent = "Click a row to copy its path, then paste it into File Explorer's address bar.";
   }
 
   /* ---------- boot ---------- */
