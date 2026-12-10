@@ -94,9 +94,17 @@ so never download those into this skill or use them on client work without a bou
 | Heavy, curvy display serif | `Gloock`, `DMSerifDisplay` | letters rise from a mask; spring scale + blur in |
 | High-contrast fashion serif | `BodoniModa` (800), `PlayfairDisplay` (italic 500) | tracking closes in + thin rule; clip-path wipe |
 | Thin, elegant serif | `CormorantGaramond` (300/500), `Fraunces` (300) | words fade up in sequence; slow zoom-out |
+| Tall, narrow editorial | `InstrumentSerif` | rise from a mask |
+| Chunky, soft, retro | `YoungSerif` | spring pop |
+| Heaviest poster punch word | `AbrilFatface`, `RozhaOne` | drop in with a spring; spring pop |
+| Curvy, feminine (beauty, salons) | `YesevaOne` | wipe |
+| Ultra-thin, airy | `Italiana` | tracking closes in |
+| Quiet, refined classic | `GildaDisplay`, `LibreCaslonDisplay` | rise; wipe |
+| Sharp Didone, magazine cover | `Prata` | slow zoom-out |
+| Art Deco, events, grand opening | `Limelight` | tracking closes in |
 
-Working examples of all six moves: `src/serif-type/SerifTypeTest.tsx` in the project (composition
-`SerifTypeTest`). Pair with a plain sans label in wide tracking for the "font showcase" look; keep
+Working examples of every font and move: `src/serif-type/SerifTypeTest.tsx` in the project
+(composition `SerifTypeTest`, 16 scenes of 2.5 s; the reusable `Word` component takes font, text, size and move). Pair with a plain sans label in wide tracking for the "font showcase" look; keep
 colours from the brand's `theme.ts`.
 
 ### Step 4 - write the theme file
