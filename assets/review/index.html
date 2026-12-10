@@ -28,14 +28,16 @@
   --mono:"Geist Mono",ui-monospace,Consolas,monospace;
 }
 *{box-sizing:border-box}
-html,body{height:100%;margin:0;overflow:hidden}
+html,body{margin:0}
 body{background:var(--bg);color:var(--text);font:400 15px/1.5 var(--body);-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
 button:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:1.5px solid var(--accent);outline-offset:3px}
 [hidden]{display:none !important}
 kbd{font:500 11px var(--mono);color:var(--text);border:1px solid var(--line-2);border-radius:4px;padding:1px 5px}
 
-.app{height:100vh;height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) 420px;grid-template-rows:auto minmax(0,1fr)}
+.app{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) 420px;grid-template-rows:auto auto;align-items:start}
+.app .screen{flex:none;height:auto;min-height:0;overflow:visible}
+.app .side{position:sticky;top:0;max-height:100dvh;overflow:auto}
 header{grid-column:1/-1;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 28px 16px;border-bottom:1px solid var(--line)}
 .brand{display:flex;flex-direction:column;gap:2px}
 .eyebrow{font:500 11px var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
@@ -157,8 +159,8 @@ textarea::placeholder{color:var(--muted)}
   .track{height:40px}
   .play{width:38px;height:38px}
   .stage .hint{display:none}
-  .app{height:auto;min-height:100dvh;grid-template-rows:auto auto auto}
-  .screen{height:62dvh;flex:none}
+  .app{grid-template-rows:auto auto auto}
+  .app .side{position:static;max-height:none}
   .side{border-left:0;border-top:1px solid var(--line);max-height:none}
   .side-head{padding:12px 16px 6px}
   .list{padding:0 16px 6px;min-height:44px}
@@ -509,7 +511,8 @@ textarea::placeholder{color:var(--muted)}
   var screenEl = document.querySelector(".screen"), vsize = $("vsize"), curSize = 100;
   // Fit = the largest size that shows the whole video in the space available; recomputed whenever the window or panels change.
   function fitVideo(){
-    var w = screenEl.clientWidth, h = screenEl.clientHeight; if(!w || !h) return;
+    var w = screenEl.clientWidth; if(!w) return;
+    var h = Math.max(320, window.innerHeight * (window.innerWidth <= 900 ? 0.62 : 1) - (window.innerWidth <= 900 ? 0 : 230));
     var ar = (vid.videoWidth && vid.videoHeight) ? vid.videoWidth / vid.videoHeight : 9 / 16;
     var fw = Math.min(w, h * ar), k = curSize / 100;
     vid.style.width = Math.round(fw * k) + "px"; vid.style.height = Math.round(fw * k / ar) + "px";
