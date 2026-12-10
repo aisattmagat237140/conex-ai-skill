@@ -35,7 +35,7 @@ button:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:1.5
 [hidden]{display:none !important}
 kbd{font:500 11px var(--mono);color:var(--text);border:1px solid var(--line-2);border-radius:4px;padding:1px 5px}
 
-.app{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) 420px;grid-template-rows:auto auto;align-items:start}
+.app{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) clamp(290px,36vw,420px);grid-template-rows:auto auto;align-items:start}
 .app .screen{flex:none;height:auto;min-height:0;overflow:visible}
 .app .side{position:sticky;top:0;max-height:100dvh;overflow:auto}
 header{grid-column:1/-1;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 28px 16px;border-bottom:1px solid var(--line)}
@@ -150,7 +150,7 @@ textarea::placeholder{color:var(--muted)}
 .linkbtn:hover{color:var(--text)}
 
 @media (hover:hover){.note .x{opacity:0}.note:hover .x,.note:focus-within .x{opacity:1}}
-@media (max-width:900px){
+@media (max-width:640px){
   .app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
   header{padding:10px 16px;align-items:center}
   h1{font-size:18px}
@@ -512,7 +512,7 @@ textarea::placeholder{color:var(--muted)}
   // Fit = the largest size that shows the whole video in the space available; recomputed whenever the window or panels change.
   function fitVideo(){
     var w = screenEl.clientWidth; if(!w) return;
-    var h = Math.max(320, window.innerHeight * (window.innerWidth <= 900 ? 0.62 : 1) - (window.innerWidth <= 900 ? 0 : 230));
+    var h = Math.max(320, window.innerHeight * (window.innerWidth <= 640 ? 0.62 : 1) - (window.innerWidth <= 640 ? 0 : 230));
     var ar = (vid.videoWidth && vid.videoHeight) ? vid.videoWidth / vid.videoHeight : 9 / 16;
     var fw = Math.min(w, h * ar), k = curSize / 100;
     vid.style.width = Math.round(fw * k) + "px"; vid.style.height = Math.round(fw * k / ar) + "px";
