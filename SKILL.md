@@ -9,6 +9,15 @@ Vertical reels (1080x1920, 30 fps) built in code, cut to a measured voice, rende
 The user directs in Taglish and judges by watching. **This file is the core. Load a reference
 only when the task needs it.**
 
+## This skill is public (read before editing any file in it)
+
+This folder is uploaded to a public GitHub repo automatically after every turn, and copied to other
+people's PCs. **Never write a client, brand or product name, client contact details, footage folder
+paths or clip ranges into any file here.** Put those in `references/clients.local.md` (this PC only,
+never uploaded) and refer to it from the shared file ("see `clients.local.md`"). If the upload is
+blocked, `.push-blocked.txt` in this folder says which word caused it: move that text to
+`clients.local.md`, and add new client names to `.private-words`.
+
 ## New PC? (check first, every session)
 
 If this skill folder has no `.installed` file, this PC isn't set up yet. Tell the user in one line,

@@ -4,9 +4,18 @@ Start from the shared pieces in the project instead of starting over: `makeCapti
 (captions + pops for any brand) and `src/common/TalkReel.tsx` (pre-cut talking head + b-roll cutaways +
 overlay children + outro, 8-frame fade).
 
-Client-specific notes (which footage belongs to which client, brand palettes, example reels, pop fonts)
-are in `clients.local.md` next to this file. It exists only on the main PC and is not shared. **If it
-exists, read it before starting.** Never mix two clients' footage or colours.
+Client-specific notes (which footage belongs to which client, brand palettes, outros and frames per client,
+example reels, pop fonts) are in `clients.local.md` next to this file. It exists only on the main PC and is
+not shared. **If it exists, read it before starting, and write new client-specific notes there, never here.**
+Never mix two clients' footage or colours.
+
+General rules that came out of client work:
+- Briefs and footage can disagree. **The user's latest word wins**; when they send their own edit, its footage
+  and spoken CTA show the brand: say which brand you used in the reply.
+- If a take names the wrong business, cut those words (keep ranges in cut time, remap captions) and put the
+  brief's CTA on a card instead. What is visible in the background can't change: say so.
+- If the client lays their own frame on top in their editor, never burn it in; keep text inside the frame's
+  clear area and check by compositing their frame PNG over `remotion still` frames.
 
 ## Transcribe + align (Windows)
 - whisper.cpp is blocked by Smart App Control (`C0E90002`). Use Python faster-whisper `small`,
@@ -76,6 +85,23 @@ exists, read it before starting.** Never mix two clients' footage or colours.
   (median difference should be under 0.05 s).
 - Deliver the spoken wording, not the brief's ("Not next year" stayed, the brief said "Not January"): say so.
 
+## Two cameras (MATTCAM + VONCAM) in one video
+- Never deliver separate per-angle versions: **merge them**, alternating angle per spoken line.
+- Sync VONCAM to MATTCAM by audio: 100 Hz log-energy envelopes, `np.correlate`, then refine on raw 16 kHz
+  samples in 6-15 s windows (check 3 points; drift should be < 10 ms). VONCAM is 50 fps and sideways
+  (`transpose=2`); make a rotated 1080 proxy and seek it per line (`from = line source start + lag - proxy start`).
+- `TalkReel` takes `multi={ von, segs:[{at, cam, from}] }` and plays the talk file's audio once.
+  Every piece is zoomed `scale(1.14)` from `50% 72%` so tripods, the other camera and ceiling CCTV stay out.
+- A "no overlays" version on request = same comp with `clean` (picture + b-roll + sound, no captions/cards/outro).
+
+## The user's own edit ("this is the updated content N")
+- Copy to `public/<brand>/editN.mp4`, contact sheet every 30 frames, whisper with word timestamps, then align
+  the **client script** to it with `difflib` (≈70-90 % matches; interpolate the rest). Drop script words they
+  cut (check the ASR around each brand mention: e.g. the clinic's name was gone).
+- Overlay comp = their video (or `TalkReel talk=editN.mp4`) + captions + cards + b-roll + outro. Their cut and
+  audio stay untouched. If their edit is our older render plus extra shots, rebuild our part from the comp
+  (frame-match by grey 108x192 diffs to find the offset) and play their file from where ours ends.
+
 ## Services showcase (list of services, no talking)
 - 1.33 s per service (40 frames: ~10 in, ~22 full hold, 8 out). 0.7 s was "already cut" before reading.
 - White (or cream) card, numbered badge, word-by-word rise, underline draw, progress dots, corner
@@ -95,6 +121,8 @@ exists, read it before starting.** Never mix two clients' footage or colours.
 - Note any title that lands on their outro card.
 
 ## Delivery and sending
+- **Render from the project folder** (`cd "/e/new assets/conex ai" &&`): a background render started in E:\
+  fails silently. **Check the file exists (`ls` + `ffprobe`) before giving a path.**
 - **Always 1080x1920, never 4K. No phone copies**: do not make or keep `_small.mp4` files (user rule).
   Give the full file path of the one 1080p mp4. Check that the file exists before giving its path.
 - "Captions only" means a ProRes 4444 alpha render with `video=false, frame=false, audio=none`. Check
