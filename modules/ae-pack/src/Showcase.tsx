@@ -7,6 +7,7 @@ import { Transition, TransitionVariant } from "./transitions";
 import { LowerThird, Callout, StatCounter, MarkerText, Typewriter, GlitchText, EndCard } from "./broadcast";
 import { LightLeak, ParticleBurst, Bokeh, FilmFinish } from "./fx";
 import { MeshGradient, Metaballs, FlipLetters, WordSwap, SlotNumber, ScribbleCircle, ShapeBurst, MarqueeStrips, NeonText, ZoomTunnel, CardStack, InkReveal } from "./anims";
+import { ChromeLogo3D, GlassCard3D, LiquidMetalBg, ProductSpin3D, BloomRings3D, ParticleGalaxy3D } from "./three";
 
 type Item = { name: string; dur: number; el: React.ReactNode };
 
@@ -56,6 +57,12 @@ const buildItems = (p: Palette): Item[] => {
     { name: "Zoom tunnel", dur: 70, el: <ZoomTunnel p={p} text="BRAND" /> },
     { name: "3D card stack", dur: 80, el: <CardStack p={p} items={["Fast", "Simple", "Secure"]} /> },
     { name: "Ink reveal", dur: 45, el: <InkReveal p={p} /> },
+    { name: "3D chrome logo", dur: 80, el: <ChromeLogo3D p={p} text="BRAND" /> },
+    { name: "3D glass card", dur: 80, el: <GlassCard3D p={p} /> },
+    { name: "Liquid metal shader", dur: 70, el: <LiquidMetalBg p={p} /> },
+    { name: "3D product spin", dur: 80, el: <ProductSpin3D p={p} /> },
+    { name: "Bloom energy rings", dur: 70, el: <BloomRings3D p={p} /> },
+    { name: "Particle galaxy", dur: 80, el: <ParticleGalaxy3D p={p} /> },
   ];
 };
 

@@ -2,7 +2,9 @@
 
 Classic AE template graphics rebuilt as Remotion components. They render by themselves, with no After Effects needed.
 A master copy of the code is in this module's `src/` folder. If the project has no `src/ae-pack/`,
-copy `src/*` there and register `AeShowcase` in `src/Root.tsx`. The code lives in the project at `src/ae-pack/` (`import { ... } from "../ae-pack"`). The preview composition
+copy `src/*` there, copy `public/*` to the project's `public/ae-pack/`, run
+`npm i --save-exact @remotion/three@<remotion version> three @react-three/fiber @react-three/drei @types/three`,
+and register `AeShowcase` in `src/Root.tsx`. The code lives in the project at `src/ae-pack/` (`import { ... } from "../ae-pack"`). The preview composition
 is `AeShowcase`.
 
 ## Rules
@@ -38,6 +40,12 @@ is `AeShowcase`.
 | `ZoomTunnel` | infinite zoom of the brand word | `text`, `layers` |
 | `CardStack` | 3D cards fan out and float | `items[]` |
 | `InkReveal` | organic ink splash fills the frame (scene change) | `dur` |
+| `ChromeLogo3D` | extruded 3D silver logo/word spins in with glow (three.tsx) | `text`, `bloom` |
+| `GlassCard3D` | frosted glass card over floating brand spheres | |
+| `LiquidMetalBg` | GLSL flowing liquid-metal background | |
+| `ProductSpin3D` | 3D can spinning in studio light (swap for a GLB of the product) | |
+| `BloomRings3D` | glowing orbital rings + core | |
+| `ParticleGalaxy3D` | 30k-point spiral galaxy | `count` |
 | `useExit(end)` | standard exit style (blur + shrink + fade) | |
 
 ## Adding more
@@ -45,3 +53,11 @@ Classic AE effects not built yet: pixel transition, blinds, film burn, starfield
 countdown, credits roll, image comparison slider. Build each one the same way (Palette prop, no background,
 deterministic `rand`), add it to `Showcase.tsx`, and add a row here. The idea sources (all MIT) are listed in
 `src/ae-pack/SOURCES.md`. Write the code fresh; never copy a client's colours.
+
+## 3D notes (learned the hard way)
+- Skia (`@remotion/skia`) does not bundle with this project's Rspack setup. Use Three.js shaders instead.
+- Postprocessing Bloom blanks the transparent canvas. Fake the glow with CSS `drop-shadow` on the layer.
+- Pass `Text3D` a font URL (`staticFile`). Passing a loaded JSON object renders nothing.
+- Reflections come from `Lightformer` panels (offline). Never use `Environment preset`, which downloads an HDR.
+- Full metalness looks black on a dark background. Use about 0.55 metalness with `envMapIntensity` 2.
+- 3D renders are slower. Keep `--concurrency=50%`.
