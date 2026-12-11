@@ -48,6 +48,23 @@ is `AeShowcase`.
 | `ParticleGalaxy3D` | 30k-point spiral galaxy | `count` |
 | `useExit(end)` | standard exit style (blur + shrink + fade) | |
 
+## Keynote set (Apple / Google style, `keynote.tsx`)
+Use these when the brief says premium, clean, Apple or Google. The rules: springs, not tweens. Lots of
+empty space. One accent word. Big tight type (letter-spacing about -0.045em). One object morphs into the next.
+Each takes `tone: "light" | "dark"`. `KeynoteBg` is the soft backdrop (preview only; leave it out on transparent layers).
+| Component | Use | Key props |
+|---|---|---|
+| `MaskedHeadline` | lines rise out of masks, blur to sharp | `lines[]`, `accentLine` |
+| `ShineTitle` | metallic product word with a light sweep + subline | `text`, `sub` |
+| `BentoGrid` | stat tiles spring in on a 4-column grid | `tiles[]` ({big, small, col, row, w, h, accent}) |
+| `IslandMorph` | black pill opens into a live notification, then closes | `title`, `detail`, `hold` |
+| `ContainerTransform` | card grows into a full-screen page (Material) | `label`, `heading`, `body` |
+| `DotsToWord` | brand dots bounce, then stretch into the word | `word` |
+| `PhoneReveal` | phone rises in perspective, UI cards stack in | `rows[]` |
+| `SpecList` | hairlines draw, specs count up | `specs[]` ({value, unit, label, decimals}) |
+| `DepthIntro` | "one more thing": huge word flies back into place | `small`, `big` |
+| `SpotlightLine` | light passes over a dim line, key word stays lit | `text`, `lit` |
+
 ## Adding more
 Classic AE effects not built yet: pixel transition, blinds, film burn, starfield, sound wave,
 countdown, credits roll, image comparison slider. Build each one the same way (Palette prop, no background,

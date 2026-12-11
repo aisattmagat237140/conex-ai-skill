@@ -8,6 +8,7 @@ import { LowerThird, Callout, StatCounter, MarkerText, Typewriter, GlitchText, E
 import { LightLeak, ParticleBurst, Bokeh, FilmFinish } from "./fx";
 import { MeshGradient, Metaballs, FlipLetters, WordSwap, SlotNumber, ScribbleCircle, ShapeBurst, MarqueeStrips, NeonText, ZoomTunnel, CardStack, InkReveal } from "./anims";
 import { ChromeLogo3D, GlassCard3D, LiquidMetalBg, ProductSpin3D, BloomRings3D, ParticleGalaxy3D } from "./three";
+import { KeynoteBg, MaskedHeadline, ShineTitle, BentoGrid, IslandMorph, ContainerTransform, DotsToWord, PhoneReveal, SpecList, DepthIntro, SpotlightLine } from "./keynote";
 
 type Item = { name: string; dur: number; el: React.ReactNode };
 
@@ -63,6 +64,16 @@ const buildItems = (p: Palette): Item[] => {
     { name: "3D product spin", dur: 80, el: <ProductSpin3D p={p} /> },
     { name: "Bloom energy rings", dur: 70, el: <BloomRings3D p={p} /> },
     { name: "Particle galaxy", dur: 80, el: <ParticleGalaxy3D p={p} /> },
+    { name: "Keynote: masked headline", dur: 75, el: <><KeynoteBg p={p} /><MaskedHeadline p={p} lines={["Designed to", "move you.", "Literally."]} accentLine={2} /></> },
+    { name: "Keynote: shine title", dur: 80, el: <><KeynoteBg p={p} /><ShineTitle p={p} text="Pro" sub="The most advanced yet." /></> },
+    { name: "Keynote: bento grid", dur: 80, el: <><KeynoteBg p={p} /><BentoGrid p={p} tiles={[{ big: "2x", small: "faster", col: 0, row: 0, w: 2, h: 2, accent: true }, { big: "18h", small: "battery", col: 2, row: 0, w: 2, h: 1 }, { big: "4K", small: "video", col: 2, row: 1, w: 1, h: 1 }, { big: "5G", small: "ready", col: 3, row: 1, w: 1, h: 1 }, { big: "48MP", small: "main camera", col: 0, row: 2, w: 4, h: 1 }]} /></> },
+    { name: "Keynote: island morph", dur: 90, el: <><KeynoteBg p={p} tone="light" /><IslandMorph p={p} title="Order on the way" detail="Arriving in 12 min" /></> },
+    { name: "Keynote: container transform", dur: 85, el: <><KeynoteBg p={p} tone="dark" /><ContainerTransform p={p} label="Smart Home" heading="Everything, in one place." body="Lights, locks and cameras, together." /></> },
+    { name: "Keynote: dots to word", dur: 90, el: <><KeynoteBg p={p} tone="light" /><DotsToWord p={p} word="brand" tone="light" /></> },
+    { name: "Keynote: phone reveal", dur: 90, el: <><KeynoteBg p={p} /><PhoneReveal p={p} /></> },
+    { name: "Keynote: spec list", dur: 80, el: <><KeynoteBg p={p} /><SpecList p={p} specs={[{ value: 48, unit: "MP", label: "Main camera" }, { value: 6.1, unit: "in", label: "Display", decimals: 1 }, { value: 29, unit: "hrs", label: "Video playback" }]} /></> },
+    { name: "Keynote: depth intro", dur: 75, el: <><KeynoteBg p={p} /><DepthIntro p={p} small="And one more thing." big="Ultra." /></> },
+    { name: "Keynote: spotlight line", dur: 80, el: <><KeynoteBg p={p} /><SpotlightLine p={p} text="Power that lasts all day" lit="all" /></> },
   ];
 };
 
