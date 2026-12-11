@@ -37,6 +37,25 @@ layer. Skip any row already answered by the user's message, files or the project
   Generating spends ElevenLabs credits: get a clear "go" before calling `creative_generate_speech`.
   The user downloads the take they like to `Downloads/`; then continue as "Have the asset".
   Nothing is built or timed until the final voice file exists.
+- **Writing the ElevenLabs prompt (house style, every generation):**
+  - Model `eleven_v4`, 2 takes. The on-screen text keeps the brief's real spelling; only the voice
+    prompt is respelled.
+  - **Respell English loanwords the way a Filipino says them**, so an English voice reads them right:
+    tricycle -> traysikel, sidecar -> saydkar, loan -> lown, papers -> peypers. Spell letter acronyms
+    with hyphens: O-R, C-R, O-R-C-R. Add any new word that comes out wrong to this list.
+  - **Numbers in English words**: 2015 -> "twenty fifteen", 1 to 2 -> "one to two". Never digits
+    (the voice reads them in Tagalog).
+  - **Emotion tags only, one per line**, in square brackets before the line. No non-verbal tags:
+    no [sighs], [laughs], [breathes], no "..." pauses.
+  - **Tone arc:** the problem/hook lines are *slightly* sad and concerned (never very sad, never
+    angry); from the solution on: energetic, confident, punchy, reassuring; the key number is
+    excited; the CTA is confident and inviting. "Aggressive" from the user means punchy and
+    energetic, not angry.
+  - Example tags: `[slightly sad, serious]`, `[concerned, earnest]`, `[energetic, punchy]`,
+    `[confident, strong]`, `[firm, reassuring]`, `[excited, strong]`, `[confident, inviting]`.
+  - The word timings come back with the take (`creative_get_flow_run_status` -> `words`); download
+    the chosen take's `url` straight to `public/<project>/vo.mp3` and save the words as
+    `vo.words.json` (ms), so Whisper is not needed.
 - **No voice:** timing comes from the music or a fixed beat grid (0.8 s per beat); confirm the length.
 
 ## Round 2 - the details (ask only what's still open)

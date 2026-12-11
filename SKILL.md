@@ -44,7 +44,7 @@ with Homebrew: tools, Chrome, the project clone, packages, whisper and its model
    `sfx.wav`, `music.wav` (`--codec=wav` with `--props='{"audio":"<bus>"}'`) and a full-mix preview. With glows: also the glow-screen .mp4 and glow-alpha .mov.
    Every `<Audio>` sits on a vo/sfx/music bus.
 4. **Intake before building** for any new video: one message of questions, each with a default. The
-   first thing to settle is the **voice**: do we have the asset, or generate it in ElevenLabs first? Then a
+   first thing to settle is the **voice**: do we have the asset, or generate it in ElevenLabs first (prompt house style: respelled loanwords, English number words, emotion tags only, slightly-sad-then-energetic arc; see `references/intake.md` "Voice branch")? Then a
    storyboard, then analysis of the voice, then a go-ahead, then build.
 5. **Premium motion:** each beat morphs into the next, a beat every 0.6-1.2 s, eased or spring motion, blur
    as the glue, numbers that count, one accent colour.
