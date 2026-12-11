@@ -90,6 +90,7 @@ with Homebrew: tools, Chrome, the project clone, packages, whisper and its model
 | Sound effects: free natural sources + licences, layering and timing rules, per-beat recipes | `references/sound-design.md` |
 | Faster renders and edits, same quality | `references/speed.md` |
 | Tools, setup, software, list of bundled modules | `references/setup.md` |
+| After Effects-style template graphics that render themselves (logo reveals, lower thirds, transitions, callouts, stat counters, glitch, end cards, light leaks, particles) | `modules/ae-pack/SKILL.md` (code in project `src/ae-pack/`, preview comp `AeShowcase`) |
 | Premium motion-graphics patterns (16 effects, kinetic type, launch/Apple-style films, animated charts, 3D titles, reference-to-motion prompts) | `modules/motion-graphics-pack/README.md` then `modules/motion-graphics-pack/skills/<name>/SKILL.md` |
 | Animating inside a Figma file (keyframes, easing, text animation, `use_figma` + `export_video`) | `modules/figma-use-motion/SKILL.md` + `modules/figma-use/SKILL.md`; if those folders are missing on this PC, use the same-named skills from Figma's official plugin (`figma-use-motion`, `figma-use`) |
 | Turning Figma motion into code (Remotion/HyperFrames/GSAP) | `modules/figma-implement-motion/SKILL.md`, or the same-named skill from Figma's official plugin if the folder is missing (with `modules/figma/SKILL.md` for HyperFrames import) |
