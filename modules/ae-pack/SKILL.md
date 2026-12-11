@@ -65,6 +65,22 @@ Each takes `tone: "light" | "dark"`. `KeynoteBg` is the soft backdrop (preview o
 | `DepthIntro` | "one more thing": huge word flies back into place | `small`, `big` |
 | `SpotlightLine` | light passes over a dim line, key word stays lit | `text`, `lit` |
 
+## Blender 3D logo reveal (film-quality, headless)
+Blender 5.3 renders this without opening the app (install: `winget install BlenderFoundation.Blender`). The script is
+`scripts/blender/logo_reveal.py` in the project, with a master copy in this module's `blender/`. Letters (or an SVG logo) flip up with a bounce, a light
+sweeps across, and the camera pushes in slowly. It renders transparent PNG frames in about 40 s for 90 frames at 1080x1920.
+1. Write `config.json`: `text` or `svg`, optional `font` (brand TTF), `primary`/`accent`/`paper` from theme.ts,
+   `style` (`chrome` | `brand-metal` | `glass`), `logo_width` (3.9 fits the vertical frame), `frames`, `samples`, `out` (folder).
+   Add `"preview_frames": [14, 30, 60, 89]` at half size first to check the look.
+2. `& "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b -P scripts/blender/logo_reveal.py -- config.json`
+3. Deliverable: `ffmpeg -framerate 30 -i out/%04d.png -c:v prores_ks -profile:v 4444 -pix_fmt yuva444p10le logo.mov`.
+4. In a reel: copy the frames to `public/<folder>/` and use `<BlenderClip folder="<folder>" frames={90} />`.
+   The frames are rendered on each PC and never committed (`public/ae-pack/blender/` is git-ignored).
+   `hasBlenderFrames()` skips the clip when they are missing.
+Pitfalls already fixed in the script: text reports size 0 until it becomes a mesh (scale after convert). Weld the
+caps to the sides (`remove_doubles`) or letters split apart. Metal needs a sphere reflection probe and light cards the
+probe can see. Lights hidden from the camera are also missing from reflections.
+
 ## Adding more
 Classic AE effects not built yet: pixel transition, blinds, film burn, starfield, sound wave,
 countdown, credits roll, image comparison slider. Build each one the same way (Palette prop, no background,

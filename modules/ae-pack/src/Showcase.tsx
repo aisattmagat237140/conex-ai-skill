@@ -9,6 +9,7 @@ import { LightLeak, ParticleBurst, Bokeh, FilmFinish } from "./fx";
 import { MeshGradient, Metaballs, FlipLetters, WordSwap, SlotNumber, ScribbleCircle, ShapeBurst, MarqueeStrips, NeonText, ZoomTunnel, CardStack, InkReveal } from "./anims";
 import { ChromeLogo3D, GlassCard3D, LiquidMetalBg, ProductSpin3D, BloomRings3D, ParticleGalaxy3D } from "./three";
 import { KeynoteBg, MaskedHeadline, ShineTitle, BentoGrid, IslandMorph, ContainerTransform, DotsToWord, PhoneReveal, SpecList, DepthIntro, SpotlightLine } from "./keynote";
+import { BlenderClip, hasBlenderFrames } from "./blender";
 
 type Item = { name: string; dur: number; el: React.ReactNode };
 
@@ -74,6 +75,7 @@ const buildItems = (p: Palette): Item[] => {
     { name: "Keynote: spec list", dur: 80, el: <><KeynoteBg p={p} /><SpecList p={p} specs={[{ value: 48, unit: "MP", label: "Main camera" }, { value: 6.1, unit: "in", label: "Display", decimals: 1 }, { value: 29, unit: "hrs", label: "Video playback" }]} /></> },
     { name: "Keynote: depth intro", dur: 75, el: <><KeynoteBg p={p} /><DepthIntro p={p} small="And one more thing." big="Ultra." /></> },
     { name: "Keynote: spotlight line", dur: 80, el: <><KeynoteBg p={p} /><SpotlightLine p={p} text="Power that lasts all day" lit="all" /></> },
+    ...(hasBlenderFrames("ae-pack/blender/chrome") ? [{ name: "Blender: 3D chrome logo", dur: 110, el: <><KeynoteBg p={p} /><BlenderClip folder="ae-pack/blender/chrome" frames={90} /></> }] : []),
   ];
 };
 
